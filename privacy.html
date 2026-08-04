@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitRace Run 개인정보처리방침</title>
+<style>
+  :root {
+    --bg: #0a0d09;
+    --surface: #14180f;
+    --surface-2: #1a2013;
+    --text: #eef2e8;
+    --text-muted: #9aa391;
+    --accent: #d7ff3d;
+    --accent-ink: #12160c;
+    --border: #262c1c;
+    --blue: #5b93ff;
+    --purple: #b592f5;
+    --radius: 14px;
+    --maxw: 680px;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f8f3;
+    --surface: #ffffff;
+    --surface-2: #eef1e6;
+    --text: #14180f;
+    --text-muted: #5b6153;
+    --accent: #4f7a00;
+    --accent-ink: #ffffff;
+    --border: #dde2d2;
+    --blue: #2a5fd6;
+    --purple: #7a4fc9;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f7f8f3;
+      --surface: #ffffff;
+      --surface-2: #eef1e6;
+      --text: #14180f;
+      --text-muted: #5b6153;
+      --accent: #4f7a00;
+      --accent-ink: #ffffff;
+      --border: #dde2d2;
+      --blue: #2a5fd6;
+      --purple: #7a4fc9;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: ui-monospace, "SF Mono", "Menlo", "Cascadia Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+
+  header.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 44px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-size: clamp(1.7rem, 4vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .wordmark .split { color: var(--text); }
+  .wordmark .race { color: var(--accent); }
+  .wordmark .run { color: var(--text-muted); font-weight: 700; margin-left: 6px; }
+  .doc-title {
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 4px 0 0;
+  }
+  .updated {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-family: ui-monospace, "SF Mono", monospace;
+  }
+
+  /* language switcher */
+  .langsw {
+    display: inline-flex;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .langsw button {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .langsw button:hover { color: var(--text); }
+  .langsw button.active { background: var(--accent); color: var(--accent-ink); }
+  .langsw button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .intro {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 60ch;
+    margin: 18px 0 0;
+  }
+
+  .policy { display: flex; flex-direction: column; gap: 28px; }
+  .policy-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 22px 24px;
+  }
+  .policy-block h2 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .policy-block p, .policy-block ul {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .policy-block ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+  .policy-block li::marker { color: var(--accent); }
+  .policy-block a { color: var(--accent); }
+  .policy-block:nth-of-type(3n+2) { border-left-color: var(--blue); }
+  .policy-block:nth-of-type(3n+3) { border-left-color: var(--purple); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 48px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  footer .mono { color: var(--text-muted); }
+
+  @media (max-width: 480px) {
+    .page { padding: 48px 18px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="wordmark"><span class="split">Split</span><span class="race">Race</span><span class="run">Run</span></div>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ja">日本語</button>
+      </div>
+    </div>
+    <p class="doc-title" data-i18n="docTitle"></p>
+    <p class="updated mono" data-i18n="updated"></p>
+    <p class="intro" data-i18n="intro"></p>
+  </header>
+
+  <div class="policy" id="policyList"></div>
+
+  <footer>
+    <span class="mono" data-i18n="footerCopy"></span>
+    <span><a href="mailto:junji636@gmail.com" data-i18n="footerContact"></a></span>
+  </footer>
+</div>
+
+<script>
+  var I18N = {
+    ko: {
+      docTitle: "개인정보처리방침",
+      updated: "최종 업데이트: 2026년 8월",
+      intro: "SplitRace Run(이하 \"앱\")은 사용자의 개인정보를 소중히 다룹니다. 이 방침은 앱이 어떤 정보를 다루고 어떻게 사용하는지 설명합니다.",
+      footerCopy: "© 2026 SplitRace Run",
+      footerContact: "junji636@gmail.com",
+      blocks: [
+        { h: "수집하지 않는 정보",
+          p: "SplitRace Run은 자체 서버나 백엔드가 없습니다. 이름, 이메일, 위치 등 어떤 개인정보도 외부로 전송하거나 수집하지 않으며, 광고·분석(애널리틱스)·추적 기술도 사용하지 않습니다." },
+        { h: "앱이 다루는 정보",
+          list: [
+            "<b>건강 데이터(HealthKit)</b> — 심박수와 운동 기록을 읽고 쓰기 위해 사용자의 명시적 동의를 받아 접근합니다. 심박존 계산과 운동 기록 표시에만 사용되며, 기기 밖으로 전송되지 않습니다.",
+            "<b>프로필 정보</b> — 이름과 나이는 심박존 계산을 위해 사용자가 직접 입력하며, 기기에만 저장됩니다.",
+            "<b>운동 기록</b> — 러닝/스테이션/휴식 구간, 페이스, 심박수 등 운동 데이터는 기기에 로컬로 저장되고 Apple 건강 앱과 동기화됩니다.",
+            "<b>Apple Watch ↔ iPhone 동기화</b> — 운동 데이터는 사용자의 Apple Watch와 iPhone 사이에서만(Apple WatchConnectivity를 통해) 전달되며, 외부 서버를 거치지 않습니다.",
+            "<b>알림</b> — 운동 완료를 알리기 위한 로컬 알림을 기기에서 직접 예약합니다."
+          ] },
+        { h: "데이터 보관 및 삭제",
+          p: "모든 데이터는 사용자의 기기에만 저장됩니다. 세션 상세 화면에서 개별 기록을 삭제할 수 있고, 앱을 삭제하면 앱 내 저장된 모든 데이터가 함께 삭제됩니다. 건강 데이터는 iPhone의 <code>설정 → 건강 앱</code>에서 별도로 권한을 관리하거나 삭제할 수 있습니다." },
+        { h: "제3자 제공",
+          p: "어떤 개인정보도 제3자와 공유하거나 판매하지 않습니다." },
+        { h: "아동의 개인정보",
+          p: "이 앱은 아동을 대상으로 하지 않으며, 아동으로부터 개인정보를 의도적으로 수집하지 않습니다." },
+        { h: "방침 변경",
+          p: "이 방침은 필요에 따라 업데이트될 수 있으며, 변경 사항은 이 페이지에 반영됩니다." },
+        { h: "문의",
+          p: "개인정보와 관련해 궁금한 점이 있으시면 junji636@gmail.com으로 연락해주세요." }
+      ]
+    },
+    en: {
+      docTitle: "Privacy Policy",
+      updated: "Last updated: August 2026",
+      intro: "SplitRace Run (the \"App\") takes your privacy seriously. This policy explains what information the App handles and how it's used.",
+      footerCopy: "© 2026 SplitRace Run",
+      footerContact: "junji636@gmail.com",
+      blocks: [
+        { h: "Information we don't collect",
+          p: "SplitRace Run has no servers or backend of its own. It does not transmit or collect any personal information such as your name, email, or location, and it does not use advertising, analytics, or tracking technologies." },
+        { h: "Information the App handles",
+          list: [
+            "<b>Health data (HealthKit)</b> — Accessed only with your explicit permission to read and write heart rate and workout data. Used solely for heart rate zone calculation and displaying your workout history; never transmitted off your device.",
+            "<b>Profile information</b> — Your name and age are entered by you for heart rate zone calculation and stored only on your device.",
+            "<b>Workout records</b> — Run/station/rest segments, pace, and heart rate are stored locally on your device and synced to the Apple Health app.",
+            "<b>Apple Watch ↔ iPhone sync</b> — Workout data travels only between your own Apple Watch and iPhone (via Apple's WatchConnectivity framework) and never passes through an external server.",
+            "<b>Notifications</b> — A local notification is scheduled directly on your device when a workout finishes."
+          ] },
+        { h: "Data retention and deletion",
+          p: "All data is stored only on your device. You can delete individual sessions from the session detail screen, and deleting the app removes all of its stored data. Health data permissions can be managed or revoked separately from your iPhone's <code>Settings → Health app</code>." },
+        { h: "Third-party sharing",
+          p: "We do not share or sell any personal information to third parties." },
+        { h: "Children's privacy",
+          p: "This app is not directed at children, and we do not knowingly collect personal information from children." },
+        { h: "Changes to this policy",
+          p: "This policy may be updated from time to time. Any changes will be reflected on this page." },
+        { h: "Contact",
+          p: "If you have any questions about privacy, please reach out at junji636@gmail.com." }
+      ]
+    },
+    ja: {
+      docTitle: "プライバシーポリシー",
+      updated: "最終更新日: 2026年8月",
+      intro: "SplitRace Run（以下「本アプリ」）は、お客様のプライバシーを大切にしています。このポリシーでは、本アプリがどのような情報を扱い、どのように利用しているかをご説明します。",
+      footerCopy: "© 2026 SplitRace Run",
+      footerContact: "junji636@gmail.com",
+      blocks: [
+        { h: "収集しない情報",
+          p: "SplitRace Runは独自のサーバーやバックエンドを持ちません。氏名、メールアドレス、位置情報などの個人情報を外部に送信・収集することはなく、広告・アナリティクス・トラッキング技術も使用していません。" },
+        { h: "本アプリが扱う情報",
+          list: [
+            "<b>ヘルスケアデータ（HealthKit）</b> — 心拍数と運動記録の読み書きのために、ユーザーの明示的な許可を得た上でアクセスします。心拍ゾーンの計算と運動記録の表示のみに使用され、端末外に送信されることはありません。",
+            "<b>プロフィール情報</b> — 氏名と年齢は心拍ゾーン計算のためにユーザーご自身が入力するもので、端末にのみ保存されます。",
+            "<b>運動記録</b> — ラン/ステーション/休憩の区間、ペース、心拍数などの運動データは端末にローカル保存され、Apple ヘルスケアアプリに同期されます。",
+            "<b>Apple Watch ↔ iPhone 同期</b> — 運動データはユーザー自身のApple WatchとiPhoneの間でのみ（AppleのWatchConnectivityを通じて）やり取りされ、外部サーバーを経由することはありません。",
+            "<b>通知</b> — 運動完了をお知らせするローカル通知は端末上で直接スケジュールされます。"
+          ] },
+        { h: "データの保存と削除",
+          p: "すべてのデータはユーザーの端末にのみ保存されます。セッション詳細画面から個別の記録を削除でき、アプリを削除するとアプリ内に保存されたすべてのデータも削除されます。ヘルスケアデータの権限はiPhoneの<code>設定 → ヘルスケア</code>から個別に管理・削除できます。" },
+        { h: "第三者への提供",
+          p: "いかなる個人情報も第三者と共有または販売することはありません。" },
+        { h: "お子様のプライバシー",
+          p: "本アプリは子供を対象としておらず、子供から個人情報を意図的に収集することはありません。" },
+        { h: "本ポリシーの変更",
+          p: "本ポリシーは必要に応じて更新される場合があります。変更内容はこのページに反映されます。" },
+        { h: "お問い合わせ",
+          p: "プライバシーに関するご質問がございましたら、junji636@gmail.com までご連絡ください。" }
+      ]
+    }
+  };
+
+  function detectLang() {
+    try {
+      var saved = localStorage.getItem('splitrace-lang');
+      if (saved && I18N[saved]) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || 'ko').toLowerCase();
+    if (nav.indexOf('ja') === 0) return 'ja';
+    if (nav.indexOf('ko') === 0) return 'ko';
+    return 'en';
+  }
+
+  function renderBlocks(blocks) {
+    var el = document.getElementById('policyList');
+    el.innerHTML = blocks.map(function (b) {
+      var body = b.list
+        ? '<ul>' + b.list.map(function (li) { return '<li>' + li + '</li>'; }).join('') + '</ul>'
+        : '<p>' + b.p + '</p>';
+      return '<div class="policy-block"><h2>' + b.h + '</h2>' + body + '</div>';
+    }).join('');
+  }
+
+  function applyLang(lang) {
+    var dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = dict[el.getAttribute('data-i18n')];
+    });
+    renderBlocks(dict.blocks);
+    document.querySelectorAll('.langsw button').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('splitrace-lang', lang); } catch (e) {}
+  }
+
+  document.querySelectorAll('.langsw button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyLang(btn.getAttribute('data-lang'));
+    });
+  });
+
+  applyLang(detectLang());
+</script>
+
+</body>
+</html>
