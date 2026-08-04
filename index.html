@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SplitRace 지원</title>
+<title>SplitRace Run 지원</title>
 <style>
   :root {
     --bg: #0a0d09;
@@ -72,10 +72,17 @@
     gap: 14px;
     margin-bottom: 48px;
   }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
   .wordmark {
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: 2px;
     font-size: clamp(2rem, 5vw, 2.6rem);
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -83,6 +90,7 @@
   }
   .wordmark .split { color: var(--text); }
   .wordmark .race { color: var(--accent); }
+  .wordmark .run { color: var(--text-muted); font-weight: 700; margin-left: 6px; }
   .tagline {
     color: var(--text-muted);
     font-size: 1.05rem;
@@ -103,6 +111,32 @@
     border-radius: 999px;
     padding: 4px 10px;
   }
+
+  /* language switcher */
+  .langsw {
+    display: inline-flex;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .langsw button {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .langsw button:hover { color: var(--text); }
+  .langsw button.active { background: var(--accent); color: var(--accent-ink); }
+  .langsw button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   section { margin-bottom: 40px; }
   .eyebrow {
@@ -243,8 +277,15 @@
 
 <div class="page">
   <header class="hero">
-    <div class="wordmark"><span class="split">Split</span><span class="race">Race</span></div>
-    <p class="tagline">하이록스(HYROX) 스타일 인터벌 트레이닝을 위한 애플워치 + 아이폰 앱</p>
+    <div class="hero-top">
+      <div class="wordmark"><span class="split">Split</span><span class="race">Race</span><span class="run">Run</span></div>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ja">日本語</button>
+      </div>
+    </div>
+    <p class="tagline" data-i18n="tagline"></p>
     <div class="badges">
       <span class="badge">iOS</span>
       <span class="badge">watchOS</span>
@@ -254,65 +295,153 @@
 
   <section>
     <p class="eyebrow">Support</p>
-    <h2>문의하기</h2>
+    <h2 data-i18n="supportHeading"></h2>
     <div class="contact-card">
       <div class="contact-row">
         <div class="contact-copy">
-          <p>버그 신고, 기능 제안, 사용 중 궁금한 점은 이메일로 편하게 보내주세요.</p>
+          <p data-i18n="supportBody"></p>
         </div>
-        <a class="cta" href="mailto:junji636@gmail.com">
-          junji636@gmail.com ↗
-        </a>
+        <a class="cta" href="mailto:junji636@gmail.com">junji636@gmail.com ↗</a>
       </div>
       <div class="stat-pills">
-        <span class="stat-pill">평균 응답 <b>1–2일</b></span>
-        <span class="stat-pill">언어 <b>한국어 · English</b></span>
+        <span class="stat-pill" data-i18n-html="statResponse"></span>
+        <span class="stat-pill" data-i18n-html="statLang"></span>
       </div>
     </div>
   </section>
 
   <section>
     <p class="eyebrow">FAQ</p>
-    <h2>자주 묻는 질문</h2>
-    <div class="faq-list">
-      <div class="faq-item">
-        <span class="faq-index mono">01</span>
-        <p class="faq-q">Apple Watch에서 건강 권한을 거부했는데 다시 켤 수 없어요.</p>
-        <p class="faq-a">HealthKit은 한 번 거부한 권한을 앱에서 다시 요청해도 알럿을 띄우지 않습니다. Apple Watch의 <code>설정 앱 → 개인정보 보호 및 보안 → 건강</code>에서 SplitRace 권한을 직접 켜주세요.</p>
-      </div>
-      <div class="faq-item">
-        <span class="faq-index mono">02</span>
-        <p class="faq-q">워치에서 끝낸 운동이 아이폰에 나타나지 않아요.</p>
-        <p class="faq-a">두 기기가 페어링되어 있고 화면이 켜진 상태로 잠시 가까이 두면 자동으로 동기화됩니다. 계속 안 보이면 아이폰 앱을 한 번 완전히 종료했다가 다시 열어주세요.</p>
-      </div>
-      <div class="faq-item">
-        <span class="faq-index mono">03</span>
-        <p class="faq-q">기록한 러닝 페이스가 이상하게 계산돼요.</p>
-        <p class="faq-a">세션 상세 화면의 <code>기록 수정</code>에서 구간 거리를 실제 값으로 고치면, 평균 페이스가 자동으로 다시 계산됩니다.</p>
-      </div>
-      <div class="faq-item">
-        <span class="faq-index mono">04</span>
-        <p class="faq-q">유료 기능이나 구독이 있나요?</p>
-        <p class="faq-a">아니요. 모든 기능을 무료로 사용할 수 있고, 회원가입이나 로그인도 필요 없습니다. 광고도 없습니다.</p>
-      </div>
-      <div class="faq-item">
-        <span class="faq-index mono">05</span>
-        <p class="faq-q">다른 언어로 볼 수 있나요?</p>
-        <p class="faq-a">기기 언어 설정을 따라 한국어, 영어, 일본어 중 자동으로 맞는 언어가 표시됩니다.</p>
-      </div>
-      <div class="faq-item">
-        <span class="faq-index mono">06</span>
-        <p class="faq-q">기록을 삭제하거나 백업할 수 있나요?</p>
-        <p class="faq-a">세션 상세 화면에서 개별 기록을 삭제할 수 있습니다. 모든 데이터는 기기에 저장되며, 운동 요약은 Apple 건강 앱에도 동기화됩니다.</p>
-      </div>
-    </div>
+    <h2 data-i18n="faqHeading"></h2>
+    <div class="faq-list" id="faqList"></div>
   </section>
 
   <footer>
-    <span>© 2026 SplitRace</span>
+    <span class="mono" data-i18n="footerCopy"></span>
     <span class="mono">v1.0</span>
   </footer>
 </div>
+
+<script>
+  var I18N = {
+    ko: {
+      tagline: "하이록스(HYROX) 스타일 인터벌 트레이닝을 위한 애플워치 + 아이폰 앱",
+      supportHeading: "문의하기",
+      supportBody: "버그 신고, 기능 제안, 사용 중 궁금한 점은 이메일로 편하게 보내주세요.",
+      statResponse: "평균 응답 <b>1–2일</b>",
+      statLang: "언어 <b>한국어 · English · 日本語</b>",
+      faqHeading: "자주 묻는 질문",
+      footerCopy: "© 2026 SplitRace Run",
+      faq: [
+        { q: "Apple Watch에서 건강 권한을 거부했는데 다시 켤 수 없어요.",
+          a: "HealthKit은 한 번 거부한 권한을 앱에서 다시 요청해도 알럿을 띄우지 않습니다. Apple Watch의 <code>설정 앱 → 개인정보 보호 및 보안 → 건강</code>에서 SplitRace Run 권한을 직접 켜주세요." },
+        { q: "워치에서 끝낸 운동이 아이폰에 나타나지 않아요.",
+          a: "두 기기가 페어링되어 있고 화면이 켜진 상태로 잠시 가까이 두면 자동으로 동기화됩니다. 계속 안 보이면 아이폰 앱을 한 번 완전히 종료했다가 다시 열어주세요." },
+        { q: "기록한 러닝 페이스가 이상하게 계산돼요.",
+          a: "세션 상세 화면의 <code>기록 수정</code>에서 구간 거리를 실제 값으로 고치면, 평균 페이스가 자동으로 다시 계산됩니다." },
+        { q: "유료 기능이나 구독이 있나요?",
+          a: "아니요. 모든 기능을 무료로 사용할 수 있고, 회원가입이나 로그인도 필요 없습니다. 광고도 없습니다." },
+        { q: "다른 언어로 볼 수 있나요?",
+          a: "기기 언어 설정을 따라 한국어, 영어, 일본어 중 자동으로 맞는 언어가 표시됩니다." },
+        { q: "기록을 삭제하거나 백업할 수 있나요?",
+          a: "세션 상세 화면에서 개별 기록을 삭제할 수 있습니다. 모든 데이터는 기기에 저장되며, 운동 요약은 Apple 건강 앱에도 동기화됩니다." }
+      ]
+    },
+    en: {
+      tagline: "An Apple Watch + iPhone app for HYROX-style interval training",
+      supportHeading: "Contact",
+      supportBody: "Send bug reports, feature requests, or any questions — happy to help.",
+      statResponse: "Avg. response <b>1–2 days</b>",
+      statLang: "Language <b>한국어 · English · 日本語</b>",
+      faqHeading: "Frequently Asked Questions",
+      footerCopy: "© 2026 SplitRace Run",
+      faq: [
+        { q: "I denied Health permission on Apple Watch and can't turn it back on.",
+          a: "HealthKit won't show the system alert again once you've denied a permission, even if the app asks again. Turn it on manually from your Apple Watch's <code>Settings app → Privacy & Security → Health</code>." },
+        { q: "A workout I finished on my watch isn't showing up on my iPhone.",
+          a: "Keep both devices paired and nearby with the screen on for a moment — it syncs automatically. If it still doesn't appear, fully quit and reopen the iPhone app." },
+        { q: "My recorded running pace looks wrong.",
+          a: "In the session detail screen, use <code>Edit Records</code> to correct the segment distance — the average pace recalculates automatically." },
+        { q: "Are there any paid features or subscriptions?",
+          a: "No. Every feature is free, no sign-up or login required, and there are no ads." },
+        { q: "Can I use it in another language?",
+          a: "The app automatically matches your device language — Korean, English, or Japanese." },
+        { q: "Can I delete or back up my records?",
+          a: "You can delete individual sessions from the session detail screen. All data is stored on-device, and workout summaries also sync to the Apple Health app." }
+      ]
+    },
+    ja: {
+      tagline: "HYROXスタイルのインターバルトレーニング用 Apple Watch + iPhone アプリ",
+      supportHeading: "お問い合わせ",
+      supportBody: "不具合の報告や機能のご要望、使い方についてのご質問など、お気軽にメールでご連絡ください。",
+      statResponse: "平均返信 <b>1〜2日</b>",
+      statLang: "言語 <b>한국어 · English · 日本語</b>",
+      faqHeading: "よくある質問",
+      footerCopy: "© 2026 SplitRace Run",
+      faq: [
+        { q: "Apple Watchでヘルスケアの権限を拒否したら、もう一度オンにできません。",
+          a: "HealthKitは一度拒否した権限について、アプリから再度リクエストしてもシステムのアラートを表示しません。Apple Watchの<code>設定アプリ → プライバシーとセキュリティ → ヘルスケア</code>から直接オンにしてください。" },
+        { q: "Watchで終了した運動がiPhoneに表示されません。",
+          a: "両方の端末がペアリングされた状態で、画面をつけたまましばらく近づけておくと自動的に同期されます。それでも表示されない場合は、iPhoneアプリを完全に終了してから開き直してください。" },
+        { q: "記録されたランニングペースがおかしいです。",
+          a: "セッション詳細画面の<code>記録を編集</code>で区間の距離を実際の値に修正すると、平均ペースが自動で再計算されます。" },
+        { q: "有料機能やサブスクリプションはありますか?",
+          a: "いいえ。すべての機能を無料でご利用いただけ、会員登録やログインも不要です。広告もありません。" },
+        { q: "他の言語で表示できますか?",
+          a: "端末の言語設定に応じて、韓国語・英語・日本語が自動的に表示されます。" },
+        { q: "記録を削除したりバックアップしたりできますか?",
+          a: "セッション詳細画面から個別の記録を削除できます。すべてのデータは端末に保存され、運動の概要はApple ヘルスケアアプリにも同期されます。" }
+      ]
+    }
+  };
+
+  function detectLang() {
+    try {
+      var saved = localStorage.getItem('splitrace-lang');
+      if (saved && I18N[saved]) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || 'ko').toLowerCase();
+    if (nav.indexOf('ja') === 0) return 'ja';
+    if (nav.indexOf('ko') === 0) return 'ko';
+    return 'en';
+  }
+
+  function renderFaq(list) {
+    var el = document.getElementById('faqList');
+    el.innerHTML = list.map(function (item, i) {
+      var n = String(i + 1).padStart(2, '0');
+      return '<div class="faq-item">' +
+        '<span class="faq-index mono">' + n + '</span>' +
+        '<p class="faq-q">' + item.q + '</p>' +
+        '<p class="faq-a">' + item.a + '</p>' +
+        '</div>';
+    }).join('');
+  }
+
+  function applyLang(lang) {
+    var dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = dict[el.getAttribute('data-i18n')];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      el.innerHTML = dict[el.getAttribute('data-i18n-html')];
+    });
+    renderFaq(dict.faq);
+    document.querySelectorAll('.langsw button').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('splitrace-lang', lang); } catch (e) {}
+  }
+
+  document.querySelectorAll('.langsw button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyLang(btn.getAttribute('data-lang'));
+    });
+  });
+
+  applyLang(detectLang());
+</script>
 
 </body>
 </html>
