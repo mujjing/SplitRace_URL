@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitRace 지원</title>
+<style>
+  :root {
+    --bg: #0a0d09;
+    --surface: #14180f;
+    --surface-2: #1a2013;
+    --text: #eef2e8;
+    --text-muted: #9aa391;
+    --accent: #d7ff3d;
+    --accent-ink: #12160c;
+    --border: #262c1c;
+    --blue: #5b93ff;
+    --purple: #b592f5;
+    --radius: 14px;
+    --maxw: 680px;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f8f3;
+    --surface: #ffffff;
+    --surface-2: #eef1e6;
+    --text: #14180f;
+    --text-muted: #5b6153;
+    --accent: #4f7a00;
+    --accent-ink: #ffffff;
+    --border: #dde2d2;
+    --blue: #2a5fd6;
+    --purple: #7a4fc9;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f7f8f3;
+      --surface: #ffffff;
+      --surface-2: #eef1e6;
+      --text: #14180f;
+      --text-muted: #5b6153;
+      --accent: #4f7a00;
+      --accent-ink: #ffffff;
+      --border: #dde2d2;
+      --blue: #2a5fd6;
+      --purple: #7a4fc9;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: ui-monospace, "SF Mono", "Menlo", "Cascadia Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+
+  header.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .wordmark .split { color: var(--text); }
+  .wordmark .race { color: var(--accent); }
+  .tagline {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 46ch;
+  }
+  .badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .badge {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+
+  section { margin-bottom: 40px; }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .contact-copy p {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 40ch;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 12px 22px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+  .cta:hover { transform: translateY(-1px); }
+  .cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .stat-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 0.78rem;
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    color: var(--text-muted);
+  }
+  .stat-pill b { color: var(--text); font-weight: 700; }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-line, var(--accent));
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 4px 14px;
+  }
+  .faq-item:nth-of-type(2) { --accent-line: var(--blue); }
+  .faq-item:nth-of-type(4) { --accent-line: var(--purple); }
+  .faq-item:nth-of-type(6) { --accent-line: var(--blue); }
+  .faq-index {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+  .faq-q {
+    grid-column: 2;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+  .faq-a {
+    grid-column: 2;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-top: 4px;
+  }
+  .faq-a code {
+    font-family: ui-monospace, "SF Mono", monospace;
+    background: var(--surface-2);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  footer .mono { color: var(--text-muted); }
+
+  @media (max-width: 480px) {
+    .page { padding: 48px 18px 60px; }
+    .contact-row { flex-direction: column; align-items: flex-start; }
+    .faq-item { grid-template-columns: 22px 1fr; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="hero">
+    <div class="wordmark"><span class="split">Split</span><span class="race">Race</span></div>
+    <p class="tagline">하이록스(HYROX) 스타일 인터벌 트레이닝을 위한 애플워치 + 아이폰 앱</p>
+    <div class="badges">
+      <span class="badge">iOS</span>
+      <span class="badge">watchOS</span>
+      <span class="badge">KO / EN / JA</span>
+    </div>
+  </header>
+
+  <section>
+    <p class="eyebrow">Support</p>
+    <h2>문의하기</h2>
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="contact-copy">
+          <p>버그 신고, 기능 제안, 사용 중 궁금한 점은 이메일로 편하게 보내주세요.</p>
+        </div>
+        <a class="cta" href="mailto:junji636@gmail.com">
+          junji636@gmail.com ↗
+        </a>
+      </div>
+      <div class="stat-pills">
+        <span class="stat-pill">평균 응답 <b>1–2일</b></span>
+        <span class="stat-pill">언어 <b>한국어 · English</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">FAQ</p>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <span class="faq-index mono">01</span>
+        <p class="faq-q">Apple Watch에서 건강 권한을 거부했는데 다시 켤 수 없어요.</p>
+        <p class="faq-a">HealthKit은 한 번 거부한 권한을 앱에서 다시 요청해도 알럿을 띄우지 않습니다. Apple Watch의 <code>설정 앱 → 개인정보 보호 및 보안 → 건강</code>에서 SplitRace 권한을 직접 켜주세요.</p>
+      </div>
+      <div class="faq-item">
+        <span class="faq-index mono">02</span>
+        <p class="faq-q">워치에서 끝낸 운동이 아이폰에 나타나지 않아요.</p>
+        <p class="faq-a">두 기기가 페어링되어 있고 화면이 켜진 상태로 잠시 가까이 두면 자동으로 동기화됩니다. 계속 안 보이면 아이폰 앱을 한 번 완전히 종료했다가 다시 열어주세요.</p>
+      </div>
+      <div class="faq-item">
+        <span class="faq-index mono">03</span>
+        <p class="faq-q">기록한 러닝 페이스가 이상하게 계산돼요.</p>
+        <p class="faq-a">세션 상세 화면의 <code>기록 수정</code>에서 구간 거리를 실제 값으로 고치면, 평균 페이스가 자동으로 다시 계산됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <span class="faq-index mono">04</span>
+        <p class="faq-q">유료 기능이나 구독이 있나요?</p>
+        <p class="faq-a">아니요. 모든 기능을 무료로 사용할 수 있고, 회원가입이나 로그인도 필요 없습니다. 광고도 없습니다.</p>
+      </div>
+      <div class="faq-item">
+        <span class="faq-index mono">05</span>
+        <p class="faq-q">다른 언어로 볼 수 있나요?</p>
+        <p class="faq-a">기기 언어 설정을 따라 한국어, 영어, 일본어 중 자동으로 맞는 언어가 표시됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <span class="faq-index mono">06</span>
+        <p class="faq-q">기록을 삭제하거나 백업할 수 있나요?</p>
+        <p class="faq-a">세션 상세 화면에서 개별 기록을 삭제할 수 있습니다. 모든 데이터는 기기에 저장되며, 운동 요약은 Apple 건강 앱에도 동기화됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 SplitRace</span>
+    <span class="mono">v1.0</span>
+  </footer>
+</div>
+
+</body>
+</html>
